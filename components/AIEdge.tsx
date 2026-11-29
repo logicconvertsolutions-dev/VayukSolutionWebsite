@@ -1,6 +1,8 @@
 import React from 'react';
 import ScrollReveal from './ScrollReveal';
 
+const EDGE_IMG = 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&auto=format&fit=crop';
+
 const AIEdge: React.FC = () => {
   return (
     <section id="ai-edge" className="section-padding bg-accent overflow-hidden relative">
@@ -57,14 +59,20 @@ const AIEdge: React.FC = () => {
             </ScrollReveal>
           </div>
 
-          <div className="lg:w-1/2 relative">
-             <ScrollReveal delay={300}>
+          <div className="w-full lg:w-1/2 relative">
+             <ScrollReveal delay={150}>
                 <div className="p-4 bg-white/5 rounded-[3rem] border border-white/10 shadow-2xl backdrop-blur-sm overflow-hidden group">
                   <div className="relative rounded-[2.2rem] overflow-hidden">
                     <img 
-                      src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2340&auto=format&fit=crop" 
+                      src={`${EDGE_IMG}&w=1200&h=900`}
+                      srcSet={[640, 1200].map(w => `${EDGE_IMG}&w=${w}&h=${w * 3 / 4} ${w}w`).join(', ')}
+                      width={1200}
+                      height={900}
+                      sizes="(min-width: 1024px) 600px, 100vw"
+                      loading="lazy"
+                      decoding="async"
                       alt="Data Intelligence" 
-                      className="w-full opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out"
+                      className="w-full h-auto aspect-[4/3] object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-accent/80 to-transparent"></div>
                   </div>

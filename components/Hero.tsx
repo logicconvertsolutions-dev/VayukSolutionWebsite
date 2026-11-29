@@ -1,5 +1,6 @@
 import React from 'react';
-import ScrollReveal from './ScrollReveal';
+
+const HERO_IMG = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&auto=format&fit=crop';
 
 const Hero: React.FC = () => {
   return (
@@ -8,7 +9,7 @@ const Hero: React.FC = () => {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand/5 rounded-full blur-[120px] pointer-events-none"></div>
       
       <div className="container mx-auto px-6 relative z-10 max-w-7xl">
-        <ScrollReveal className="flex flex-col items-center text-center">
+        <div className="flex flex-col items-center text-center">
           <div className="inline-block px-4 py-1.5 mb-8 bg-white border border-brand/10 rounded-full font-sans text-xs font-bold tracking-widest text-accent uppercase shadow-sm">
             The Efficiency Engine
           </div>
@@ -41,13 +42,18 @@ const Hero: React.FC = () => {
           <div className="mt-24 w-full max-w-5xl">
             <div className="bg-white p-2 rounded-[2rem] shadow-sm border border-brand/5">
                 <img 
-                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop" 
+                  src={`${HERO_IMG}&w=1600&h=900`}
+                  srcSet={[640, 1024, 1600, 2048].map(w => `${HERO_IMG}&w=${w}&h=${w * 9 / 16} ${w}w`).join(', ')}
+                  width={1600}
+                  height={900}
+                  sizes="(min-width: 1024px) 1008px, 100vw"
+                  fetchPriority="high"
                   alt="Streamlined Workflow" 
-                  className="w-full rounded-[1.8rem] opacity-90 shadow-inner"
+                  className="w-full h-auto aspect-[16/9] object-cover rounded-[1.8rem] opacity-90 shadow-inner"
                 />
             </div>
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   );

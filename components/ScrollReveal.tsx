@@ -6,45 +6,33 @@ interface ScrollRevealProps {
   delay?: number;
 }
 
+// Fades a block in as it scrolls into view. Kept short and blur-free: a long fade made the
+// page feel slow, and animating a blur filter over large blocks is expensive on phones.
 const ScrollReveal: React.FC<ScrollRevealProps> = ({ children, className = "", delay = 0 }) => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const current = domRef.current;
+    if (isVisible || !current) return;
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          // Add a small delay for staggered effects if requested
-          setTimeout(() => {
-            setIsVisible(true);
-          }, delay);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { 
-      threshold: 0.15, // Trigger when 15% of the element is visible
-      rootMargin: "0px 0px -50px 0px" // Slight offset for better visual timing
-    });
-
-    const { current } = domRef;
-    if (current) {
-      observer.observe(current);
-    }
-
-    return () => {
-      if (current) {
-        observer.unobserve(current);
+      if (entries.some(entry => entry.isIntersecting)) {
+        setIsVisible(true);
+        observer.disconnect();
       }
-    };
-  }, [delay]);
+    }, { rootMargin: "0px 0px -40px 0px" }); // start as soon as the block's top edge is on screen
+    observer.observe(current);
+    return () => observer.disconnect();
+  }, [isVisible]);
 
   return (
     <div
       ref={domRef}
-      className={`${className} transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        isVisible 
-          ? 'opacity-100 translate-y-0 filter blur-0' 
-          : 'opacity-0 translate-y-12 filter blur-sm'
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      className={`${className} transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >
       {children}
