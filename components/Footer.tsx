@@ -45,7 +45,8 @@ const Footer: React.FC = () => {
           <div className="h-px w-24 bg-white/10"></div>
 
           <div className="flex flex-col md:flex-row items-center gap-8">
-            <div className="text-[10px] font-sans text-white/20 uppercase tracking-[0.4em]">
+            {/* The year is prerendered at build time; the browser corrects it after New Year. */}
+            <div suppressHydrationWarning className="text-[10px] font-sans text-white/20 uppercase tracking-[0.4em]">
               © {new Date().getFullYear()} VAYUK SOLUTIONS — BUILDING FOR SMEs.
             </div>
             <div className="flex gap-6 text-[9px] font-bold uppercase tracking-widest text-white/30">

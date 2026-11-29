@@ -9,14 +9,17 @@ interface ScrollRevealProps {
 // Fades a block in as it scrolls into view. Kept short and blur-free: a long fade made the
 // page feel slow, and animating a blur filter over large blocks is expensive on phones.
 const ScrollReveal: React.FC<ScrollRevealProps> = ({ children, className = "", delay = 0 }) => {
-  const [isVisible, setIsVisible] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  // Starts hidden on the server and in the browser alike, so the prerendered HTML matches.
+  const [isVisible, setIsVisible] = useState(false);
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const current = domRef.current;
     if (isVisible || !current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsVisible(true);
+      return;
+    }
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
         setIsVisible(true);
