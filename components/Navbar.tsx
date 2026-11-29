@@ -90,12 +90,12 @@ const Navbar: React.FC<NavbarProps> = ({ currentView }) => {
               </button>
               
               {showDropdown && (
-                <div className="absolute top-full -left-4 w-72 bg-white border border-primary/5 shadow-2xl rounded-2xl py-5 animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="absolute top-full -left-4 w-72 bg-white border border-primary/5 shadow-2xl rounded-2xl py-5 duration-300">
                   <div className="px-6 mb-2">
                     <span className="text-[9px] text-brand/50 uppercase tracking-[0.3em]">Services</span>
                   </div>
                   <a href="#services" onClick={closeMenus} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Our Services</a>
-                  <a href="#automation-spotlight" onClick={closeMenus} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">HVAC Case Study</a>
+                  <a href="#automation-spotlight" onClick={closeMenus} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Example: Missed Calls</a>
                   <a href="#ai-edge" onClick={closeMenus} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Tech Advantages</a>
                   
                   <div className="mx-6 my-3 h-px bg-primary/5"></div>

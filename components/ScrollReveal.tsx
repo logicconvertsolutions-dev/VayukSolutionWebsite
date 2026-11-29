@@ -41,7 +41,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({ children, className = "", d
   return (
     <div
       ref={domRef}
-      className={`${className} transition-all duration-[1200ms] cubic-bezier(0.22, 1, 0.36, 1) ${
+      className={`${className} transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isVisible 
           ? 'opacity-100 translate-y-0 filter blur-0' 
           : 'opacity-0 translate-y-12 filter blur-sm'

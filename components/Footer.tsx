@@ -5,7 +5,7 @@ const Footer: React.FC = () => {
   const footerLinks = [
     { name: 'About', id: 'about' },
     { name: 'Solutions', id: 'services' },
-    { name: 'Case Study', id: 'automation-spotlight' },
+    { name: 'Example', id: 'automation-spotlight' },
     { name: 'Method', id: 'process' },
     { name: 'ROI Tool', id: 'roi-calculator' },
     { name: 'Free Audit', id: 'ai-optimizer' },

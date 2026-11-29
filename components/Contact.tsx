@@ -124,7 +124,7 @@ const Contact: React.FC = () => {
             {/* Form Area */}
             <div className="lg:col-span-3 p-12 md:p-16 bg-white relative">
               {isSubmitted ? (
-                <div className="text-center space-y-6 animate-in zoom-in duration-500 py-12">
+                <div className="text-center space-y-6 duration-500 py-12">
                   <div className="w-20 h-20 bg-brand/10 rounded-full flex items-center justify-center mx-auto text-brand">
                     <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
@@ -154,7 +154,7 @@ const Contact: React.FC = () => {
                   />
 
                   {isPreFilled && (
-                    <div className="p-4 bg-brand/5 border border-brand/10 rounded-2xl mb-2 flex items-center gap-3 animate-in slide-in-from-top-2">
+                    <div className="p-4 bg-brand/5 border border-brand/10 rounded-2xl mb-2 flex items-center gap-3">
                       <div className="w-2 h-2 bg-brand rounded-full animate-pulse"></div>
                       <p className="text-[10px] font-bold text-brand uppercase tracking-widest">AI Audit Data Included</p>
                     </div>

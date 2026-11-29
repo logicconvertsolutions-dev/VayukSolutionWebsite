@@ -85,13 +85,13 @@ const PainPointAnalyzer: React.FC = () => {
           </div>
 
           {errorMsg && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-100 rounded-2xl flex flex-col items-center justify-center gap-3 animate-in fade-in duration-300">
+            <div className="mb-6 p-4 bg-red-50 border border-red-100 rounded-2xl flex flex-col items-center justify-center gap-3 duration-300">
               <p className="text-red-600 text-xs font-sans font-medium text-center">{errorMsg}</p>
             </div>
           )}
 
           {result && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="space-y-6 duration-500">
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="p-8 bg-background/50 rounded-[2rem] border border-primary/5">
                   <h4 className="text-[10px] font-sans font-bold text-accent uppercase tracking-widest mb-4">AI Strategy</h4>
