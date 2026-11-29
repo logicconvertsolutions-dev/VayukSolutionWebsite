@@ -57,7 +57,7 @@ const Services: React.FC = () => {
 
         <div className="space-y-12">
           {serviceData.map((service, idx) => (
-            <ScrollReveal key={idx} delay={idx * 150}>
+            <ScrollReveal key={idx} delay={idx * 80}>
               <div className="group flex flex-col md:flex-row items-center gap-10 p-10 bg-background/30 rounded-[2.5rem] hover:bg-white hover:shadow-sm border border-transparent hover:border-brand/10 transition-all duration-500">
                 <div className={`flex-shrink-0 w-20 h-20 bg-white rounded-3xl shadow-sm flex items-center justify-center ${service.color} group-hover:bg-brand group-hover:text-white transition-all`}>
                   {service.icon}

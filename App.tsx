@@ -16,8 +16,11 @@ import TermsOfService from './components/TermsOfService';
 type View = 'home' | 'privacy' | 'terms';
 
 // "#/privacy" and "#/terms" are pages; anything else ("", "#about", ...) is the home page.
-const viewFromHash = (): View =>
-  window.location.hash === '#/privacy' ? 'privacy' : window.location.hash === '#/terms' ? 'terms' : 'home';
+// On the server (build-time prerender) there is no URL, so it renders the home page.
+const viewFromHash = (): View => {
+  const hash = typeof window === 'undefined' ? '' : window.location.hash;
+  return hash === '#/privacy' ? 'privacy' : hash === '#/terms' ? 'terms' : 'home';
+};
 
 const App: React.FC = () => {
   const [showBackToTop, setShowBackToTop] = useState(false);

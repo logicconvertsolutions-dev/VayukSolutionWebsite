@@ -61,7 +61,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentView }) => {
   return (
     <>
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled || currentView !== 'home' ? 'bg-white/95 backdrop-blur-xl border-b border-primary/5 py-3 shadow-md' : 'bg-transparent py-6'
+        isScrolled || currentView !== 'home' ? 'bg-white/95 border-b border-primary/5 py-3 shadow-md' : 'bg-transparent py-6'
       }`}>
         <div className="container mx-auto px-6 flex justify-between items-center">
           <a href="#" onClick={closeMenus} className="flex items-center group relative z-[60]">

@@ -56,7 +56,7 @@ const About: React.FC = () => {
           </ScrollReveal>
 
           <div className="relative">
-            <ScrollReveal delay={200}>
+            <ScrollReveal delay={100}>
               <div className="space-y-6">
                 {expertise.map((item, idx) => (
                   <div key={idx} className="p-8 bg-background/40 rounded-[2.5rem] border border-primary/5 hover:border-brand/20 hover:bg-white hover:shadow-xl transition-all duration-500 group">

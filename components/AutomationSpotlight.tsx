@@ -38,7 +38,7 @@ const AutomationSpotlight: React.FC = () => {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={300} className="relative group">
+          <ScrollReveal delay={150} className="relative group">
             <div className="bg-white p-8 rounded-[3rem] shadow-sm border border-brand/5 relative z-10">
               <div className="bg-background rounded-[2rem] p-6 space-y-5 font-sans border border-primary/5">
                 <div className="flex justify-start">
