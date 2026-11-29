@@ -43,11 +43,12 @@ const Hero: React.FC = () => {
             <div className="bg-white p-2 rounded-[2rem] shadow-sm border border-brand/5">
                 <img 
                   src={`${HERO_IMG}&w=1600&h=900`}
-                  srcSet={[640, 1024, 1600, 2048].map(w => `${HERO_IMG}&w=${w}&h=${w * 9 / 16} ${w}w`).join(', ')}
+                  srcSet={[640, 1024, 1280, 1600, 2048].map(w => `${HERO_IMG}&w=${w}&h=${w * 9 / 16} ${w}w`).join(', ')}
                   width={1600}
                   height={900}
-                  sizes="(min-width: 1024px) 1008px, 100vw"
-                  fetchPriority="high"
+                  sizes="(min-width: 1024px) 1008px, calc(100vw - 48px)"
+                  loading="lazy"
+                  decoding="async"
                   alt="Streamlined Workflow" 
                   className="w-full h-auto aspect-[16/9] object-cover rounded-[1.8rem] opacity-90 shadow-inner"
                 />

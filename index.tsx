@@ -1,6 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+// Fonts are served from this site (latin subset; the weights the site uses) instead of Google Fonts,
+// which cost phones an extra connection to a second server before text could render.
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/plus-jakarta-sans/latin-700.css';
 import './index.css';
 
 const rootElement = document.getElementById('root');
