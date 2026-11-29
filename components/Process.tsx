@@ -9,12 +9,12 @@ const steps = [
   },
   {
     title: "2. Build",
-    description: "Our engineers create your custom AI agent and integrate it with your existing tools.",
+    description: "We build your website, software or automation and connect it to the tools you already use.",
     icon: "⚙️"
   },
   {
     title: "3. Launch",
-    description: "You save time instantly while we monitor results and optimize for performance.",
+    description: "We launch, train your team, and keep improving it based on real results.",
     icon: "🚀"
   }
 ];
@@ -25,7 +25,7 @@ const Process: React.FC = () => {
       <div className="container mx-auto px-6">
         <ScrollReveal className="max-w-4xl mx-auto text-center mb-24">
           <span className="text-accent font-sans text-[10px] tracking-[0.4em] uppercase font-bold mb-4 block">The Roadmap</span>
-          <h2 className="text-4xl md:text-5xl font-heading font-bold tracking-tight text-primary mb-6 leading-none">From Manual to Automatic in 14 Days.</h2>
+          <h2 className="text-4xl md:text-5xl font-heading font-bold tracking-tight text-primary mb-6 leading-none">From First Call to Launch, Fast.</h2>
           <p className="text-slateText text-lg font-normal max-w-xl mx-auto">A streamlined deployment process designed to minimize distraction and maximize ROI.</p>
         </ScrollReveal>
 

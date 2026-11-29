@@ -31,13 +31,13 @@ const Hero: React.FC = () => {
           </div>
           
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold tracking-tight text-primary leading-[1.1] mb-8 max-w-4xl">
-            We Automate Your <br />
-            <span className="text-brand">Business</span> While You Sleep.
+            Websites, Software & <br />
+            <span className="text-brand">Automation</span> That Grow Your Business.
           </h1>
           
           <p className="text-lg md:text-xl text-slateText mb-12 max-w-2xl leading-relaxed">
-            Vayuk Solutions builds simple software that handles your daily chores. 
-            Stop chasing leads and start closing them automatically.
+            Vayuk Solutions builds the websites, custom software and AI automation
+            that win you customers and take the busywork off your plate.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center gap-4">

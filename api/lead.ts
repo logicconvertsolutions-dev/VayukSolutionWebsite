@@ -28,8 +28,6 @@ export default {
     } catch {
       return error('Invalid request.', 400);
     }
-    if (body?.website) return Response.json({ ok: true }); // honeypot: only bots fill this hidden field
-
     const lead = {} as Lead;
     for (const [key, max] of Object.entries(FIELDS) as [keyof Lead, number][]) {
       const value = typeof body?.[key] === 'string' ? (body[key] as string).trim() : '';
@@ -40,22 +38,30 @@ export default {
       return error('Please fill in your name, a valid email and your company.', 400);
     }
 
-    const [discord, salesforce] = await Promise.allSettled([notifyDiscord(lead), sendToSalesforce(lead)]);
-    if (discord.status === 'rejected') console.error('lead: Discord failed', discord.reason);
+    // Honeypot: a hidden field people never see. A filled one is probably a bot, but autofill can
+    // fill it too, so flag it in Discord instead of dropping it, and keep it out of Salesforce.
+    const likelySpam = Boolean(body?.hp_field);
+
+    // Discord is the success signal: Salesforce answers 200 even when it drops a lead.
+    const [discord, salesforce] = await Promise.allSettled([
+      notifyDiscord(lead, likelySpam),
+      likelySpam ? Promise.resolve() : sendToSalesforce(lead),
+    ]);
     if (salesforce.status === 'rejected') console.error('lead: Salesforce failed', salesforce.reason);
-    if (discord.status === 'rejected' && salesforce.status === 'rejected') {
+    if (discord.status === 'rejected') {
+      console.error('lead: Discord failed', discord.reason);
       return error('We could not send your message. Please try again shortly.', 502);
     }
     return Response.json({ ok: true });
   },
 };
 
-async function notifyDiscord(lead: Lead) {
+async function notifyDiscord(lead: Lead, likelySpam: boolean) {
   const url = process.env.DISCORD_WEBHOOK_URL;
   if (!url) throw new Error('DISCORD_WEBHOOK_URL is not set');
   const location = [lead.city, lead.state_code, lead.country_code].filter(Boolean).join(', ') || '-';
   const content = [
-    `**New lead: ${lead.service || 'No service selected'}**`,
+    `${likelySpam ? '[Likely spam: hidden field was filled] ' : ''}**New lead: ${lead.service || 'No service selected'}**`,
     `**Name:** ${lead.first_name} ${lead.last_name}`,
     `**Email:** ${lead.email}`,
     `**Company:** ${lead.company}`,
@@ -71,8 +77,8 @@ async function notifyDiscord(lead: Lead) {
   if (!res.ok) throw new Error(`Discord responded ${res.status}`);
 }
 
-// Salesforce Web-to-Lead answers 200 even when it drops a lead (for example when State/Country
-// picklists are off), so Discord is the reliable record and this is the CRM copy.
+// CRM copy. Salesforce can drop a lead and still answer 200 (State/Country picklists off,
+// or "Require reCAPTCHA" on Web-to-Lead), so it never decides success.
 async function sendToSalesforce(lead: Lead) {
   const oid = process.env.SALESFORCE_ORG_ID;
   if (!oid) throw new Error('SALESFORCE_ORG_ID is not set');

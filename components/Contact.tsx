@@ -55,7 +55,7 @@ const Contact: React.FC = () => {
     state_code: '',
     service: '',
     description: '',
-    website: '' // honeypot: hidden from people, bots fill it in
+    hp_field: '' // honeypot: hidden from people, bots fill it in
   };
   const [formData, setFormData] = useState(emptyForm);
 
@@ -144,13 +144,13 @@ const Contact: React.FC = () => {
                   {/* Honeypot: off-screen and skipped by keyboard and screen readers */}
                   <input
                     type="text"
-                    name="website"
+                    name="hp_field"
                     tabIndex={-1}
                     autoComplete="off"
                     aria-hidden="true"
                     className="absolute -left-[9999px] w-px h-px opacity-0"
-                    value={formData.website}
-                    onChange={e => setFormData({...formData, website: e.target.value})}
+                    value={formData.hp_field}
+                    onChange={e => setFormData({...formData, hp_field: e.target.value})}
                   />
 
                   {isPreFilled && (

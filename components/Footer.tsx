@@ -50,7 +50,7 @@ const Footer: React.FC<FooterProps> = ({ setView }) => {
                 VAYUK <span className="text-brand">SOLUTIONS</span>
               </span>
               <span className="text-xs font-sans font-medium uppercase tracking-[0.5em] text-white/30 mt-2">
-                AI-Driven Growth
+                Websites · Software · Automation
               </span>
             </div>
           </div>
@@ -72,7 +72,7 @@ const Footer: React.FC<FooterProps> = ({ setView }) => {
 
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="text-[10px] font-sans text-white/20 uppercase tracking-[0.4em]">
-              © {new Date().getFullYear()} VAYUK SOLUTIONS — AUTOMATING THE FUTURE OF SMEs.
+              © {new Date().getFullYear()} VAYUK SOLUTIONS — BUILDING FOR SMEs.
             </div>
             <div className="flex gap-6 text-[9px] font-bold uppercase tracking-widest text-white/30">
               <button onClick={() => { setView('privacy'); window.scrollTo(0, 0); }} className="hover:text-brand transition-colors">Privacy Policy</button>
