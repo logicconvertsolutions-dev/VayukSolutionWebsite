@@ -17,7 +17,7 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           </button>
           
           <h1 className="text-4xl md:text-6xl font-heading font-bold text-primary mb-6 tracking-tight">Privacy Policy</h1>
-          <p className="text-slateText/60 font-sans text-sm mb-12 uppercase tracking-[0.2em]">Effective Date: October 24, 2023</p>
+          <p className="text-slateText/60 font-sans text-sm mb-12 uppercase tracking-[0.2em]">Effective Date: November 29, 2026</p>
 
           <div className="prose prose-slate max-w-none space-y-8 text-slateText leading-relaxed">
             <div>
@@ -29,8 +29,8 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <h2 className="text-2xl font-heading font-bold text-accent mb-4">2. Information We Collect</h2>
               <p>We collect information that you voluntarily provide to us when you express an interest in obtaining information about us or our products and services. This includes:</p>
               <ul className="list-disc pl-6 mt-4 space-y-2">
-                <li><strong>Contact Data:</strong> Name, email address, phone number, city, and province.</li>
-                <li><strong>Business Data:</strong> Company name, industry, and descriptions of business challenges.</li>
+                <li><strong>Contact Data:</strong> Name, email address, city, state or province, and country.</li>
+                <li><strong>Business Data:</strong> Company name, the service you are interested in, and descriptions of business challenges.</li>
                 <li><strong>Usage Data:</strong> Information provided through our AI ROI Tool and lead capture forms.</li>
               </ul>
             </div>
@@ -39,8 +39,10 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <h2 className="text-2xl font-heading font-bold text-accent mb-4">3. Use of Third-Party Services</h2>
               <p>To provide our services efficiently, we utilize the following third-party processors:</p>
               <ul className="list-disc pl-6 mt-4 space-y-2">
-                <li><strong>Salesforce:</strong> We use Salesforce Web-to-Lead to store and manage your inquiries. Data submitted through our contact forms is sent directly to Salesforce servers.</li>
-                <li><strong>Google Gemini AI:</strong> When you use our "AI Optimizer," your business challenges are processed by Google's Generative AI to provide insights. We do not send your personal identifiers (like name/email) to the AI model; only the business context you provide.</li>
+                <li><strong>Vercel:</strong> Hosts this website and the server functions that process form submissions.</li>
+                <li><strong>Salesforce:</strong> Our CRM. Contact form submissions are stored in Salesforce so we can manage and respond to your inquiry.</li>
+                <li><strong>Discord:</strong> We receive a notification with the details of your contact form submission in a private Discord channel so we can respond quickly.</li>
+                <li><strong>Anthropic (Claude AI):</strong> When you use our "AI Optimizer," the business challenge you type is processed by Anthropic's Claude AI to generate suggestions. We do not send your personal identifiers (like name/email) to the AI model; only the business context you provide.</li>
               </ul>
             </div>
 
@@ -50,7 +52,7 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <ul className="list-disc pl-6 mt-4 space-y-2">
                 <li>To provide, operate, and maintain our website and services.</li>
                 <li>To improve, personalize, and expand our digital transformation offerings.</li>
-                <li>To communicate with you regarding your inquiries (Salesforce sync).</li>
+                <li>To communicate with you regarding your inquiries (via Salesforce and Discord).</li>
                 <li>To analyze efficiency gaps using our AI modeling tools.</li>
               </ul>
             </div>
@@ -73,7 +75,7 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 <li>Request the correction of inaccurate or incomplete information.</li>
                 <li>Request the deletion of your data from our CRM (Salesforce).</li>
               </ul>
-              <p className="mt-4">To exercise these rights, please contact our Privacy Officer at <strong>hello@vayuk.solutions</strong>.</p>
+              <p className="mt-4">To exercise these rights, please contact our Privacy Officer using the contact form on this website.</p>
             </div>
           </div>
         </ScrollReveal>

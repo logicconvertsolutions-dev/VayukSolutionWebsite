@@ -117,7 +117,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentView, setView }) => {
                   <div className="px-6 mb-2">
                     <span className="text-[9px] text-brand/50 uppercase tracking-[0.3em]">Services</span>
                   </div>
-                  <a href="#services" onClick={(e) => handleNavClick(e, 'services')} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Business Software</a>
+                  <a href="#services" onClick={(e) => handleNavClick(e, 'services')} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Our Services</a>
                   <a href="#automation-spotlight" onClick={(e) => handleNavClick(e, 'automation-spotlight')} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">HVAC Case Study</a>
                   <a href="#ai-edge" onClick={(e) => handleNavClick(e, 'ai-edge')} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Tech Advantages</a>
                   

@@ -1,0 +1,90 @@
+import { clientIp, error, rateLimited } from './_lib.js';
+
+// Field name -> max length. Names match Salesforce Web-to-Lead fields, plus "service".
+const FIELDS = {
+  first_name: 40,
+  last_name: 80,
+  email: 80,
+  company: 40,
+  city: 40,
+  country_code: 2,
+  state_code: 3,
+  service: 60,
+  description: 2000,
+} as const;
+
+type Lead = Record<keyof typeof FIELDS, string>;
+
+export default {
+  async fetch(req: Request) {
+    if (req.method !== 'POST') return error('Method not allowed.', 405);
+    if (rateLimited(`lead:${clientIp(req)}`, 5)) {
+      return error('Too many messages from your connection. Please try again later.', 429);
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = await req.json();
+    } catch {
+      return error('Invalid request.', 400);
+    }
+    if (body?.website) return Response.json({ ok: true }); // honeypot: only bots fill this hidden field
+
+    const lead = {} as Lead;
+    for (const [key, max] of Object.entries(FIELDS) as [keyof Lead, number][]) {
+      const value = typeof body?.[key] === 'string' ? (body[key] as string).trim() : '';
+      if (value.length > max) return error(`The ${key.replace('_', ' ')} field is too long.`, 400);
+      lead[key] = value;
+    }
+    if (!lead.first_name || !lead.last_name || !lead.company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
+      return error('Please fill in your name, a valid email and your company.', 400);
+    }
+
+    const [discord, salesforce] = await Promise.allSettled([notifyDiscord(lead), sendToSalesforce(lead)]);
+    if (discord.status === 'rejected') console.error('lead: Discord failed', discord.reason);
+    if (salesforce.status === 'rejected') console.error('lead: Salesforce failed', salesforce.reason);
+    if (discord.status === 'rejected' && salesforce.status === 'rejected') {
+      return error('We could not send your message. Please try again shortly.', 502);
+    }
+    return Response.json({ ok: true });
+  },
+};
+
+async function notifyDiscord(lead: Lead) {
+  const url = process.env.DISCORD_WEBHOOK_URL;
+  if (!url) throw new Error('DISCORD_WEBHOOK_URL is not set');
+  const location = [lead.city, lead.state_code, lead.country_code].filter(Boolean).join(', ') || '-';
+  const content = [
+    `**New lead: ${lead.service || 'No service selected'}**`,
+    `**Name:** ${lead.first_name} ${lead.last_name}`,
+    `**Email:** ${lead.email}`,
+    `**Company:** ${lead.company}`,
+    `**Location:** ${location}`,
+    `**Message:**\n${lead.description || '-'}`,
+  ].join('\n');
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    // Discord caps messages at 2000 characters; parse: [] stops "@everyone" in a lead from pinging.
+    body: JSON.stringify({ content: content.slice(0, 2000), allowed_mentions: { parse: [] } }),
+  });
+  if (!res.ok) throw new Error(`Discord responded ${res.status}`);
+}
+
+// Salesforce Web-to-Lead answers 200 even when it drops a lead (for example when State/Country
+// picklists are off), so Discord is the reliable record and this is the CRM copy.
+async function sendToSalesforce(lead: Lead) {
+  const oid = process.env.SALESFORCE_ORG_ID;
+  if (!oid) throw new Error('SALESFORCE_ORG_ID is not set');
+  const { service, description, ...fields } = lead;
+  const form = new URLSearchParams({
+    ...fields,
+    oid,
+    description: [service && `Service: ${service}`, description].filter(Boolean).join('\n'),
+  });
+  const res = await fetch('https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8', {
+    method: 'POST',
+    body: form,
+  });
+  if (!res.ok) throw new Error(`Salesforce responded ${res.status}`);
+}
