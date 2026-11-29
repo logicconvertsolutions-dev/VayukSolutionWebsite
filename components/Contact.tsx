@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ScrollReveal from './ScrollReveal';
+import { serviceData } from './Services';
 
 const stateData: Record<string, { code: string; name: string }[]> = {
   CA: [
@@ -42,8 +43,9 @@ const Contact: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isPreFilled, setIsPreFilled] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const [formData, setFormData] = useState({
+  const emptyForm = {
     first_name: '',
     last_name: '',
     email: '',
@@ -51,8 +53,11 @@ const Contact: React.FC = () => {
     city: '',
     country_code: '',
     state_code: '',
-    description: ''
-  });
+    service: '',
+    description: '',
+    hp_field: '' // honeypot: hidden from people, bots fill it in
+  };
+  const [formData, setFormData] = useState(emptyForm);
 
   useEffect(() => {
     const handlePreFill = (e: any) => {
@@ -76,14 +81,28 @@ const Contact: React.FC = () => {
     });
   };
 
-  const handleFormSubmit = () => {
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     setIsSubmitting(true);
-    // Because we are targeting a hidden iframe, the page won't reload.
-    // We show our local success state after a brief simulated delay.
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError(null);
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      setFormData(emptyForm);
+      setIsPreFilled(false);
       setIsSubmitted(true);
-    }, 800);
+    } catch (error) {
+      setSubmitError(error instanceof Error && error.message !== 'Failed to fetch'
+        ? error.message
+        : 'Could not reach the server. Please check your connection and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -100,28 +119,12 @@ const Contact: React.FC = () => {
               <p className="text-white/70 text-lg mb-12 font-normal leading-relaxed">
                 Your inquiry goes directly to our team. Expect a roadmap in your inbox within 24 hours.
               </p>
-              <div className="space-y-6 text-sm font-sans tracking-widest uppercase opacity-60">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
-                    <svg className="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                  </div>
-                  <span>hello@vayuk.solutions</span>
-                </div>
-              </div>
             </div>
 
             {/* Form Area */}
             <div className="lg:col-span-3 p-12 md:p-16 bg-white relative">
-              {/* Hidden Iframe to catch the Salesforce redirect and prevent blank screen */}
-              <iframe 
-                name="salesforce_iframe" 
-                id="salesforce_iframe" 
-                style={{ display: 'none', width: 0, height: 0, border: 0 }}
-                title="hidden_submission_frame"
-              ></iframe>
-
               {isSubmitted ? (
-                <div className="text-center space-y-6 animate-in zoom-in duration-500 py-12">
+                <div className="text-center space-y-6 duration-500 py-12">
                   <div className="w-20 h-20 bg-brand/10 rounded-full flex items-center justify-center mx-auto text-brand">
                     <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
@@ -137,19 +140,21 @@ const Contact: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <form 
-                  action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00Dfj00000EdkED" 
-                  method="POST"
-                  target="salesforce_iframe"
-                  onSubmit={handleFormSubmit}
-                  className="w-full space-y-5"
-                >
-                  {/* Salesforce Hidden Fields */}
-                  <input type="hidden" name="oid" value="00Dfj00000EdkED" />
-                  <input type="hidden" name="retURL" value={window.location.origin} />
+                <form onSubmit={handleFormSubmit} className="w-full space-y-5">
+                  {/* Honeypot: off-screen and skipped by keyboard and screen readers */}
+                  <input
+                    type="text"
+                    name="hp_field"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="absolute -left-[9999px] w-px h-px opacity-0"
+                    value={formData.hp_field}
+                    onChange={e => setFormData({...formData, hp_field: e.target.value})}
+                  />
 
                   {isPreFilled && (
-                    <div className="p-4 bg-brand/5 border border-brand/10 rounded-2xl mb-2 flex items-center gap-3 animate-in slide-in-from-top-2">
+                    <div className="p-4 bg-brand/5 border border-brand/10 rounded-2xl mb-2 flex items-center gap-3">
                       <div className="w-2 h-2 bg-brand rounded-full animate-pulse"></div>
                       <p className="text-[10px] font-bold text-brand uppercase tracking-widest">AI Audit Data Included</p>
                     </div>
@@ -262,11 +267,30 @@ const Contact: React.FC = () => {
                   </div>
 
                   <div>
+                    <label htmlFor="service" className="block text-[10px] font-sans font-bold text-accent/40 uppercase tracking-widest mb-1.5">What do you need?</label>
+                    <select
+                      id="service"
+                      name="service"
+                      required
+                      className="w-full px-5 py-3 bg-background/50 border border-primary/5 rounded-xl text-slateText font-sans text-sm outline-none focus:ring-2 focus:ring-brand/20 transition-all appearance-none"
+                      value={formData.service}
+                      onChange={e => setFormData({...formData, service: e.target.value})}
+                    >
+                      <option value="">Select...</option>
+                      {serviceData.map((s) => (
+                        <option key={s.title} value={s.title}>{s.title}</option>
+                      ))}
+                      <option value="Not sure yet">Not sure yet</option>
+                    </select>
+                  </div>
+
+                  <div>
                     <label htmlFor="description" className="block text-[10px] font-sans font-bold text-accent/40 uppercase tracking-widest mb-1.5">Message</label>
                     <textarea 
                       id="description"
                       name="description"
                       rows={3}
+                      maxLength={2000}
                       placeholder="How can we help your business today?"
                       className="w-full px-5 py-3 bg-background/50 border border-primary/5 rounded-xl text-slateText font-sans text-sm outline-none focus:ring-2 focus:ring-brand/20 transition-all resize-none"
                       value={formData.description}
@@ -286,6 +310,9 @@ const Contact: React.FC = () => {
                       </svg>
                     ) : 'Send Message'}
                   </button>
+                  {submitError && (
+                    <p role="alert" className="text-center text-red-600 text-xs font-sans font-medium">{submitError}</p>
+                  )}
                   <p className="text-center text-[8px] text-slateText/40 uppercase tracking-[0.2em] font-medium">
                     Secure Submission
                   </p>

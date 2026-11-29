@@ -1,71 +1,38 @@
 import React, { useState } from 'react';
-import { GoogleGenAI, Type } from "@google/genai";
+
+interface Analysis {
+  summary: string;
+  aiSolution: string;
+  estimatedROI: string;
+  implementationEase: string;
+}
+
+const MAX_INPUT = 500; // the server enforces the same limit
 
 const PainPointAnalyzer: React.FC = () => {
   const [painPoint, setPainPoint] = useState('');
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<Analysis | null>(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const analyzePain = async () => {
-    if (!painPoint.trim()) return;
-    
-    // Safety check for API Key in browser environment
-    if (typeof window !== 'undefined' && (window as any).aistudio) {
-      const hasKey = await (window as any).aistudio.hasSelectedApiKey();
-      if (!hasKey && !process.env.API_KEY) {
-        setErrorMsg("API Key required. Opening selection dialog...");
-        await (window as any).aistudio.openSelectKey();
-        return;
-      }
-    }
-
+    if (!painPoint.trim() || loading) return;
     setLoading(true);
     setResult(null);
     setErrorMsg(null);
-
     try {
-      // Create new instance right before call as per best practices
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-      
-      const response = await ai.models.generateContent({
-        model: 'gemini-3-flash-preview',
-        contents: `Analyze this SME business pain point and suggest an AI solution. Professional, simple, focused on time-saving for a non-tech owner. Output must be valid JSON: "${painPoint}"`,
-        config: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              summary: { type: Type.STRING },
-              aiSolution: { type: Type.STRING },
-              estimatedROI: { type: Type.STRING },
-              implementationEase: { type: Type.STRING }
-            },
-            required: ["summary", "aiSolution", "estimatedROI", "implementationEase"]
-          }
-        }
+      const res = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ painPoint }),
       });
-
-      const rawText = response.text;
-      if (!rawText) throw new Error("EMPTY_RESPONSE");
-      setResult(JSON.parse(rawText.trim()));
-
-    } catch (error: any) {
-      console.error("Vayuk Analysis Error:", error);
-      
-      const isKeyError = error?.message?.includes("Requested entity was not found.") || 
-                        error?.message?.includes("API_KEY_INVALID") ||
-                        error?.message?.includes("403") ||
-                        error?.message?.includes("401");
-
-      if (isKeyError) {
-        setErrorMsg("Connection issue. Please verify your API key.");
-        if (typeof window !== 'undefined' && (window as any).aistudio) {
-          await (window as any).aistudio.openSelectKey();
-        }
-      } else {
-        setErrorMsg(`Analysis Error: ${error?.message || "Something went wrong. Please try again."}`);
-      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      setResult(data);
+    } catch (error) {
+      setErrorMsg(error instanceof Error && error.message !== 'Failed to fetch'
+        ? error.message
+        : 'Could not reach the server. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -80,17 +47,7 @@ const PainPointAnalyzer: React.FC = () => {
     });
     window.dispatchEvent(event);
 
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = contactSection.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      window.scrollTo({
-        top: elementPosition - offset,
-        behavior: 'smooth'
-      });
-    }
+    document.getElementById('contact')?.scrollIntoView();
   };
 
   return (
@@ -109,6 +66,7 @@ const PainPointAnalyzer: React.FC = () => {
               placeholder="e.g., Manually scheduling service calls takes 4 hours a day..."
               className="flex-grow px-6 py-4 bg-background/50 border border-primary/5 rounded-2xl text-slateText font-sans text-sm focus:outline-none focus:ring-2 focus:ring-brand/20 transition-all placeholder:text-slateText/30"
               value={painPoint}
+              maxLength={MAX_INPUT}
               onChange={(e) => setPainPoint(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && analyzePain()}
             />
@@ -127,19 +85,13 @@ const PainPointAnalyzer: React.FC = () => {
           </div>
 
           {errorMsg && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-100 rounded-2xl flex flex-col items-center justify-center gap-3 animate-in fade-in duration-300">
+            <div className="mb-6 p-4 bg-red-50 border border-red-100 rounded-2xl flex flex-col items-center justify-center gap-3 duration-300">
               <p className="text-red-600 text-xs font-sans font-medium text-center">{errorMsg}</p>
-              <button 
-                onClick={() => (window as any).aistudio?.openSelectKey()}
-                className="text-[9px] text-red-700 font-bold uppercase tracking-widest border-b border-red-200 hover:border-red-500 transition-colors"
-              >
-                Configure Connection
-              </button>
             </div>
           )}
 
           {result && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="space-y-6 duration-500">
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="p-8 bg-background/50 rounded-[2rem] border border-primary/5">
                   <h4 className="text-[10px] font-sans font-bold text-accent uppercase tracking-widest mb-4">AI Strategy</h4>

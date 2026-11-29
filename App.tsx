@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -13,41 +13,43 @@ import Footer from './components/Footer';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfService from './components/TermsOfService';
 
+type View = 'home' | 'privacy' | 'terms';
+
+// "#/privacy" and "#/terms" are pages; anything else ("", "#about", ...) is the home page.
+const viewFromHash = (): View =>
+  window.location.hash === '#/privacy' ? 'privacy' : window.location.hash === '#/terms' ? 'terms' : 'home';
+
 const App: React.FC = () => {
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [view, setView] = useState<'home' | 'privacy' | 'terms'>('home');
+  const [view, setView] = useState<View>(viewFromHash);
+  const firstRender = useRef(true);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 800);
-    };
+    const handleScroll = () => setShowBackToTop(window.scrollY > 800);
+    const handleHash = () => setView(viewFromHash());
     window.addEventListener('scroll', handleScroll);
-    
-    // Listen for navigation events from Footer/Navbar
-    const handleNav = (e: any) => {
-      setView(e.detail);
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener('vayuk-nav', handleNav);
-
+    window.addEventListener('hashchange', handleHash);
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('vayuk-nav', handleNav);
+      window.removeEventListener('hashchange', handleHash);
     };
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  // After switching pages, start at the top, or at the section a link pointed to
+  // (e.g. "About" clicked on the privacy page). Same-page links scroll natively.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const target = view === 'home' && id && !id.startsWith('/') ? document.getElementById(id) : null;
+    if (target) target.scrollIntoView({ behavior: 'instant' }); // smooth stops short while the page swaps
+    else if (!firstRender.current) window.scrollTo(0, 0); // on load, keep the browser's restored position
+    firstRender.current = false;
+  }, [view]);
 
-  const renderContent = () => {
-    switch (view) {
-      case 'privacy':
-        return <PrivacyPolicy onBack={() => setView('home')} />;
-      case 'terms':
-        return <TermsOfService onBack={() => setView('home')} />;
-      default:
-        return (
+  return (
+    <div className="min-h-screen flex flex-col font-sans relative">
+      <Navbar currentView={view} />
+      <main>
+        {view === 'privacy' ? <PrivacyPolicy /> : view === 'terms' ? <TermsOfService /> : (
           <>
             <Hero />
             <About />
@@ -59,21 +61,13 @@ const App: React.FC = () => {
             <Process />
             <Contact />
           </>
-        );
-    }
-  };
-
-  return (
-    <div className="min-h-screen flex flex-col font-sans relative">
-      <Navbar currentView={view} setView={setView} />
-      <main>
-        {renderContent()}
+        )}
       </main>
-      <Footer setView={setView} />
+      <Footer />
 
       {/* Back to Top Button */}
-      <button 
-        onClick={scrollToTop}
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         className={`fixed bottom-8 right-8 z-[100] p-4 bg-brand text-white rounded-full shadow-2xl transition-all duration-500 hover:scale-110 active:scale-90 ${
           showBackToTop ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
         }`}

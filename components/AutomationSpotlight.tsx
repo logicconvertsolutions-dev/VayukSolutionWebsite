@@ -7,10 +7,10 @@ const AutomationSpotlight: React.FC = () => {
       <div className="container mx-auto px-6 max-w-6xl relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <ScrollReveal>
-            <span className="text-brand font-sans text-[10px] tracking-[0.4em] uppercase font-bold mb-4 block">Case Study</span>
+            <span className="text-brand font-sans text-[10px] tracking-[0.4em] uppercase font-bold mb-4 block">Example</span>
             <h2 className="text-4xl md:text-6xl font-heading font-bold tracking-tight text-primary mb-8 leading-[1.1]">Never Miss a <br /> Quote Again.</h2>
             <p className="text-slateText text-lg mb-8 leading-relaxed">
-              When you're out on a job and miss a call, Vayuk AI instantly texts the customer, offers a quick quote, and keeps the lead warm. 
+              Here's what an AI assistant can do for a trades business: when you're out on a job and miss a call, it texts the customer back, offers a quick quote, and keeps the lead warm.
             </p>
             <p className="text-primary font-bold text-xl font-heading uppercase tracking-widest italic opacity-80 mb-12">
               Simple. Fast. Efficient.
@@ -48,24 +48,13 @@ const AutomationSpotlight: React.FC = () => {
                 </div>
                 <div className="flex justify-end">
                   <div className="bg-brand text-white px-4 py-2.5 rounded-2xl rounded-tr-none text-sm shadow-md animate-pulse">
-                    "Hi! We're on a site visit right now. Want 10% off if you book online? Link: vayuk.link/hvac"
+                    "Hi! We're on a site visit right now. Want to grab a time online? Here's our booking link."
                   </div>
                 </div>
                 <div className="flex justify-start pt-2">
                   <div className="bg-white text-slateText px-4 py-2.5 rounded-2xl rounded-tl-none text-sm border border-primary/5 shadow-sm">
                     "Awesome, just booked 9 AM. See you then!"
                   </div>
-                </div>
-              </div>
-              
-              <div className="mt-10 pt-8 border-t border-primary/5 flex items-center justify-around">
-                <div className="text-center">
-                  <p className="text-2xl font-heading font-bold text-brand">0.5s</p>
-                  <p className="text-[10px] text-accent/50 uppercase tracking-widest font-bold">Time Saved</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-2xl font-heading font-bold text-accent">+40%</p>
-                  <p className="text-[10px] text-accent/50 uppercase tracking-widest font-bold">New Jobs</p>
                 </div>
               </div>
             </div>
