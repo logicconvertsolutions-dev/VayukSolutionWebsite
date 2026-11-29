@@ -2,23 +2,6 @@ import React from 'react';
 import ScrollReveal from './ScrollReveal';
 
 const Hero: React.FC = () => {
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
   return (
     <section id="home" className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-background">
       {/* Soft Brand Glows */}
@@ -43,14 +26,12 @@ const Hero: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <a 
               href="#ai-optimizer" 
-              onClick={(e) => handleNavClick(e, 'ai-optimizer')}
               className="w-full sm:w-auto px-10 py-5 bg-brand text-white font-bold button-pill shadow-lg shadow-brand/20 hover:scale-105 hover:brightness-105 active:scale-95 text-center transition-all uppercase tracking-widest text-xs"
             >
               Start My Free Audit
             </a>
             <a 
               href="#services" 
-              onClick={(e) => handleNavClick(e, 'services')}
               className="w-full sm:w-auto px-10 py-5 bg-white text-accent font-bold button-pill border border-accent/5 hover:bg-white/50 shadow-sm text-center transition-all uppercase tracking-widest text-xs"
             >
               Explore Solutions

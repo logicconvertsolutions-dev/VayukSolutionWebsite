@@ -1,20 +1,20 @@
 import React from 'react';
 import ScrollReveal from './ScrollReveal';
 
-const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+const PrivacyPolicy: React.FC = () => {
   return (
     <section className="pt-40 pb-24 bg-background min-h-screen">
       <div className="container mx-auto px-6 max-w-4xl">
         <ScrollReveal>
-          <button 
-            onClick={onBack}
+          <a
+            href="#"
             className="flex items-center gap-2 text-brand font-bold text-xs uppercase tracking-widest mb-12 hover:translate-x-[-4px] transition-transform"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
             </svg>
             Return to Home
-          </button>
+          </a>
           
           <h1 className="text-4xl md:text-6xl font-heading font-bold text-primary mb-6 tracking-tight">Privacy Policy</h1>
           <p className="text-slateText/60 font-sans text-sm mb-12 uppercase tracking-[0.2em]">Effective Date: November 29, 2026</p>

@@ -1,29 +1,7 @@
 import React from 'react';
 import { BrandLogo } from './Navbar';
 
-interface FooterProps {
-  setView: (view: any) => void;
-}
-
-const Footer: React.FC<FooterProps> = ({ setView }) => {
-  const handleHomeNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    setView('home');
-    setTimeout(() => {
-      const element = document.getElementById(id);
-      if (element) {
-        const offset = 80;
-        const bodyRect = document.body.getBoundingClientRect().top;
-        const elementRect = element.getBoundingClientRect().top;
-        const elementPosition = elementRect - bodyRect;
-        window.scrollTo({
-          top: elementPosition - offset,
-          behavior: 'smooth'
-        });
-      }
-    }, 100);
-  };
-
+const Footer: React.FC = () => {
   const footerLinks = [
     { name: 'About', id: 'about' },
     { name: 'Solutions', id: 'services' },
@@ -39,12 +17,9 @@ const Footer: React.FC<FooterProps> = ({ setView }) => {
         <div className="flex flex-col items-center gap-12 text-center">
           
           <div className="flex flex-col items-center gap-4">
-            <button 
-              onClick={() => setView('home')}
-              className="transition-transform hover:scale-105 active:scale-95"
-            >
+            <a href="#" aria-label="Home" className="transition-transform hover:scale-105 active:scale-95">
               <BrandLogo className="h-20" grayscale />
-            </button>
+            </a>
             <div className="flex flex-col items-center leading-none mt-6">
               <span className="text-3xl font-heading font-bold tracking-tighter text-white uppercase">
                 VAYUK <span className="text-brand">SOLUTIONS</span>
@@ -60,7 +35,6 @@ const Footer: React.FC<FooterProps> = ({ setView }) => {
               <a 
                 key={link.id}
                 href={`#${link.id}`} 
-                onClick={(e) => handleHomeNavClick(e, link.id)}
                 className="hover:text-brand transition-colors"
               >
                 {link.name}
@@ -75,8 +49,8 @@ const Footer: React.FC<FooterProps> = ({ setView }) => {
               © {new Date().getFullYear()} VAYUK SOLUTIONS — BUILDING FOR SMEs.
             </div>
             <div className="flex gap-6 text-[9px] font-bold uppercase tracking-widest text-white/30">
-              <button onClick={() => { setView('privacy'); window.scrollTo(0, 0); }} className="hover:text-brand transition-colors">Privacy Policy</button>
-              <button onClick={() => { setView('terms'); window.scrollTo(0, 0); }} className="hover:text-brand transition-colors">Terms of Service</button>
+              <a href="#/privacy" className="hover:text-brand transition-colors">Privacy Policy</a>
+              <a href="#/terms" className="hover:text-brand transition-colors">Terms of Service</a>
             </div>
           </div>
         </div>

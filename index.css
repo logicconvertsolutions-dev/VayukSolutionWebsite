@@ -2,9 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* fixed navbar height */
+}
 body {
     font-family: 'Inter', sans-serif;
-    scroll-behavior: smooth;
     background-color: #F0FDFA;
     color: #334155;
     -webkit-font-smoothing: antialiased;

@@ -47,17 +47,7 @@ const PainPointAnalyzer: React.FC = () => {
     });
     window.dispatchEvent(event);
 
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = contactSection.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      window.scrollTo({
-        top: elementPosition - offset,
-        behavior: 'smooth'
-      });
-    }
+    document.getElementById('contact')?.scrollIntoView();
   };
 
   return (

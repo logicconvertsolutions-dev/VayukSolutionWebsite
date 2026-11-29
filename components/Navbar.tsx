@@ -33,10 +33,9 @@ export const BrandLogo: React.FC<{ className?: string; grayscale?: boolean }> = 
 
 interface NavbarProps {
   currentView: string;
-  setView: (view: any) => void;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ currentView, setView }) => {
+const Navbar: React.FC<NavbarProps> = ({ currentView }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -47,36 +46,14 @@ const Navbar: React.FC<NavbarProps> = ({ currentView, setView }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    if (currentView !== 'home') {
-      setView('home');
-      // Wait for re-render before scrolling
-      setTimeout(() => {
-        scrollToElement(id);
-      }, 100);
-    } else {
-      scrollToElement(id);
-    }
+  // Links are plain anchors: CSS scroll-padding keeps sections clear of this navbar,
+  // and App switches back to the home page when a link is clicked on a legal page.
+  const closeMenus = () => {
     setIsMobileMenuOpen(false);
-  };
-
-  const scrollToElement = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      window.scrollTo({
-        top: elementPosition - offset,
-        behavior: 'smooth'
-      });
-    }
+    setShowDropdown(false);
   };
 
   const navLinks = [
-    { name: 'About', id: 'about' },
     { name: 'Method', id: 'process' },
     { name: 'ROI Tool', id: 'roi-calculator' },
   ];
@@ -87,18 +64,18 @@ const Navbar: React.FC<NavbarProps> = ({ currentView, setView }) => {
         isScrolled || currentView !== 'home' ? 'bg-white/95 backdrop-blur-xl border-b border-primary/5 py-3 shadow-md' : 'bg-transparent py-6'
       }`}>
         <div className="container mx-auto px-6 flex justify-between items-center">
-          <button onClick={() => setView('home')} className="flex items-center group relative z-[60]">
+          <a href="#" onClick={closeMenus} className="flex items-center group relative z-[60]">
             <BrandLogo className={`transition-all duration-500 ${isScrolled || currentView !== 'home' ? 'h-10' : 'h-12'}`} />
             <div className="flex flex-col leading-none ml-1">
               <span className="text-xl md:text-2xl font-heading font-bold tracking-tighter text-accent uppercase">
                 VAYUK <span className="text-brand">SOLUTIONS</span>
               </span>
             </div>
-          </button>
+          </a>
           
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-10 text-[11px] font-sans font-bold uppercase tracking-[0.15em] text-accent/70">
-            <a href="#about" onClick={(e) => handleNavClick(e, 'about')} className="hover:text-brand transition-colors">About</a>
+            <a href="#about" onClick={closeMenus} className="hover:text-brand transition-colors">About</a>
             
             <div 
               className="relative py-2"
@@ -117,32 +94,32 @@ const Navbar: React.FC<NavbarProps> = ({ currentView, setView }) => {
                   <div className="px-6 mb-2">
                     <span className="text-[9px] text-brand/50 uppercase tracking-[0.3em]">Services</span>
                   </div>
-                  <a href="#services" onClick={(e) => handleNavClick(e, 'services')} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Our Services</a>
-                  <a href="#automation-spotlight" onClick={(e) => handleNavClick(e, 'automation-spotlight')} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">HVAC Case Study</a>
-                  <a href="#ai-edge" onClick={(e) => handleNavClick(e, 'ai-edge')} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Tech Advantages</a>
+                  <a href="#services" onClick={closeMenus} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Our Services</a>
+                  <a href="#automation-spotlight" onClick={closeMenus} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">HVAC Case Study</a>
+                  <a href="#ai-edge" onClick={closeMenus} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Tech Advantages</a>
                   
                   <div className="mx-6 my-3 h-px bg-primary/5"></div>
                   
                   <div className="px-6 mb-2">
                     <span className="text-[9px] text-brand/50 uppercase tracking-[0.3em]">Free Tools</span>
                   </div>
-                  <a href="#ai-optimizer" onClick={(e) => handleNavClick(e, 'ai-optimizer')} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Free ROI Audit</a>
+                  <a href="#ai-optimizer" onClick={closeMenus} className="block px-6 py-3 hover:bg-background hover:text-brand transition-colors border-l-4 border-transparent hover:border-brand font-bold text-accent">Free ROI Audit</a>
                 </div>
               )}
             </div>
             
-            {navLinks.slice(1).map((link) => (
+            {navLinks.map((link) => (
               <a 
                 key={link.id} 
                 href={`#${link.id}`} 
-                onClick={(e) => handleNavClick(e, link.id)} 
+                onClick={closeMenus} 
                 className="hover:text-brand transition-colors"
               >
                 {link.name}
               </a>
             ))}
             
-            <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="px-8 py-3.5 bg-brand text-white rounded-full font-bold hover:brightness-105 transition-all shadow-lg shadow-brand/20 active:scale-95 text-[10px] tracking-widest ml-4">
+            <a href="#contact" onClick={closeMenus} className="px-8 py-3.5 bg-brand text-white rounded-full font-bold hover:brightness-105 transition-all shadow-lg shadow-brand/20 active:scale-95 text-[10px] tracking-widest ml-4">
               BOOK AN AUDIT
             </a>
           </div>
@@ -167,12 +144,12 @@ const Navbar: React.FC<NavbarProps> = ({ currentView, setView }) => {
         <div className={`absolute inset-0 bg-accent/95 backdrop-blur-xl transition-opacity duration-500 ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0'}`} onClick={() => setIsMobileMenuOpen(false)}></div>
         <div className={`relative h-full flex flex-col items-center justify-center p-8 transition-all duration-500 ease-out ${isMobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-12 opacity-0'}`}>
           <div className="space-y-6 text-center">
-            <button onClick={() => { setView('home'); setIsMobileMenuOpen(false); }} className="block w-full text-3xl font-heading font-bold text-white hover:text-brand transition-colors">Home</button>
-            <a href="#about" onClick={(e) => handleNavClick(e, 'about')} className="block text-3xl font-heading font-bold text-white hover:text-brand transition-colors">About</a>
-            <a href="#services" onClick={(e) => handleNavClick(e, 'services')} className="block text-3xl font-heading font-bold text-white hover:text-brand transition-colors">Solutions</a>
-            <a href="#process" onClick={(e) => handleNavClick(e, 'process')} className="block text-3xl font-heading font-bold text-white hover:text-brand transition-colors">Method</a>
+            <a href="#" onClick={closeMenus} className="block w-full text-3xl font-heading font-bold text-white hover:text-brand transition-colors">Home</a>
+            <a href="#about" onClick={closeMenus} className="block text-3xl font-heading font-bold text-white hover:text-brand transition-colors">About</a>
+            <a href="#services" onClick={closeMenus} className="block text-3xl font-heading font-bold text-white hover:text-brand transition-colors">Solutions</a>
+            <a href="#process" onClick={closeMenus} className="block text-3xl font-heading font-bold text-white hover:text-brand transition-colors">Method</a>
             <div className="pt-8">
-              <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="inline-block px-10 py-5 bg-brand text-white font-bold rounded-full shadow-lg shadow-brand/20 active:scale-95 transition-all uppercase tracking-widest text-xs">Book Free Audit</a>
+              <a href="#contact" onClick={closeMenus} className="inline-block px-10 py-5 bg-brand text-white font-bold rounded-full shadow-lg shadow-brand/20 active:scale-95 transition-all uppercase tracking-widest text-xs">Book Free Audit</a>
             </div>
           </div>
         </div>
