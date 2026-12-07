@@ -77,15 +77,30 @@ async function notifyDiscord(lead: Lead, likelySpam: boolean) {
   if (!res.ok) throw new Error(`Discord responded ${res.status}`);
 }
 
-// CRM copy. Salesforce can drop a lead and still answer 200 (State/Country picklists off,
+// The org's "What do you need?" custom picklist (from its Web-to-Lead form generator).
+// A new org gets a new field ID: regenerate the form there and copy the select's name.
+const SF_SERVICE_FIELD = '00Nfj00005vCtGf';
+// Website service title -> that picklist's values, which are spelled differently.
+const SF_SERVICE_VALUES: Record<string, string> = {
+  'Custom Software / SaaS': 'Customer Software / SaaS',
+  'Automation & Integrations': 'Automation and Integrations',
+};
+const COUNTRY_NAMES: Record<string, string> = { CA: 'Canada', US: 'United States' };
+
+// CRM copy. Salesforce can drop a lead and still answer 200 (a picklist value it doesn't know,
 // or "Require reCAPTCHA" on Web-to-Lead), so it never decides success.
 async function sendToSalesforce(lead: Lead) {
   const oid = process.env.SALESFORCE_ORG_ID;
   if (!oid) throw new Error('SALESFORCE_ORG_ID is not set');
-  const { service, description, ...fields } = lead;
+  const { service, description, country_code, state_code, ...fields } = lead;
+  // The org has State/Country picklists off, so send the plain text fields.
   const form = new URLSearchParams({
     ...fields,
     oid,
+    lead_source: 'Web',
+    state: state_code,
+    country: COUNTRY_NAMES[country_code] ?? country_code,
+    [SF_SERVICE_FIELD]: SF_SERVICE_VALUES[service] ?? service,
     description: [service && `Service: ${service}`, description].filter(Boolean).join('\n'),
   });
   const res = await fetch('https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8', {
