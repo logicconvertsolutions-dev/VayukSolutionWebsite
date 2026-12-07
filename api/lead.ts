@@ -80,9 +80,8 @@ async function notifyDiscord(lead: Lead, likelySpam: boolean) {
 // The org's "What do you need?" custom picklist (from its Web-to-Lead form generator).
 // A new org gets a new field ID: regenerate the form there and copy the select's name.
 const SF_SERVICE_FIELD = '00Nfj00005vCtGf';
-// Website service title -> that picklist's values, which are spelled differently.
+// Website service titles that the picklist spells differently.
 const SF_SERVICE_VALUES: Record<string, string> = {
-  'Custom Software / SaaS': 'Customer Software / SaaS',
   'Automation & Integrations': 'Automation and Integrations',
 };
 const COUNTRY_NAMES: Record<string, string> = { CA: 'Canada', US: 'United States' };
