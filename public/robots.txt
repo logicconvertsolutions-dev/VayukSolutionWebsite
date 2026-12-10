@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vayuksolutions.com/sitemap.xml
+Sitemap: https://www.vayuksolutions.ca/sitemap.xml
