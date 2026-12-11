@@ -43,11 +43,13 @@ export default {
     const likelySpam = Boolean(body?.hp_field);
 
     // Discord is the success signal: Salesforce answers 200 even when it drops a lead.
-    const [discord, salesforce] = await Promise.allSettled([
+    const [discord, salesforce, email] = await Promise.allSettled([
       notifyDiscord(lead, likelySpam),
       likelySpam ? Promise.resolve() : sendToSalesforce(lead),
+      notifyEmail(lead, likelySpam),
     ]);
     if (salesforce.status === 'rejected') console.error('lead: Salesforce failed', salesforce.reason);
+    if (email.status === 'rejected') console.error('lead: email failed', email.reason);
     if (discord.status === 'rejected') {
       console.error('lead: Discord failed', discord.reason);
       return error('We could not send your message. Please try again shortly.', 502);
@@ -75,6 +77,35 @@ async function notifyDiscord(lead: Lead, likelySpam: boolean) {
     body: JSON.stringify({ content: content.slice(0, 2000), allowed_mentions: { parse: [] } }),
   });
   if (!res.ok) throw new Error(`Discord responded ${res.status}`);
+}
+
+// Email copy via Resend, sent from the verified vayuksolutions.ca domain. Optional: skipped until
+// both env vars are set. Reply-To is the lead, so answering the email answers them.
+async function notifyEmail(lead: Lead, likelySpam: boolean) {
+  const key = process.env.RESEND_API_KEY;
+  const to = process.env.LEAD_EMAIL_TO;
+  if (!key || !to) return;
+  const location = [lead.city, lead.state_code, lead.country_code].filter(Boolean).join(', ') || '-';
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.LEAD_EMAIL_FROM || 'Vayuk Solutions <leads@vayuksolutions.ca>',
+      to: to.split(',').map((s) => s.trim()),
+      reply_to: lead.email,
+      subject: `${likelySpam ? '[Likely spam] ' : ''}New lead: ${lead.first_name} ${lead.last_name}, ${lead.company}`,
+      text: [
+        `Service: ${lead.service || 'No service selected'}`,
+        `Name: ${lead.first_name} ${lead.last_name}`,
+        `Email: ${lead.email}`,
+        `Company: ${lead.company}`,
+        `Location: ${location}`,
+        '',
+        lead.description || '-',
+      ].join('\n'),
+    }),
+  });
+  if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
 }
 
 // The org's "What do you need?" custom picklist (from its Web-to-Lead form generator).
