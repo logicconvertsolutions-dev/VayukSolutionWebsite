@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ScrollReveal from './ScrollReveal';
 import { serviceData } from './Services';
+import { CONTACT_EMAIL } from '../constants';
 
 const stateData: Record<string, { code: string; name: string }[]> = {
   CA: [
@@ -119,6 +120,10 @@ const Contact: React.FC = () => {
               <p className="text-white/70 text-lg mb-12 font-normal leading-relaxed">
                 Your inquiry goes directly to our team. Expect a roadmap in your inbox within 24 hours.
               </p>
+              <p className="text-white/50 text-sm uppercase tracking-widest font-bold mb-2">Prefer email?</p>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand text-lg font-bold hover:underline break-all">
+                {CONTACT_EMAIL}
+              </a>
             </div>
 
             {/* Form Area */}

@@ -1,5 +1,6 @@
 import React from 'react';
 import ScrollReveal from './ScrollReveal';
+import { CONTACT_EMAIL } from '../constants';
 
 const PrivacyPolicy: React.FC = () => {
   return (
@@ -75,7 +76,7 @@ const PrivacyPolicy: React.FC = () => {
                 <li>Request the correction of inaccurate or incomplete information.</li>
                 <li>Request the deletion of your data from our CRM (Salesforce).</li>
               </ul>
-              <p className="mt-4">To exercise these rights, please contact our Privacy Officer using the contact form on this website.</p>
+              <p className="mt-4">To exercise these rights, please contact our Privacy Officer at <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand hover:underline">{CONTACT_EMAIL}</a> or through the contact form on this website.</p>
             </div>
           </div>
         </ScrollReveal>
