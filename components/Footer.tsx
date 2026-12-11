@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrandLogo } from './Navbar';
+import { CONTACT_EMAIL } from '../constants';
 
 const Footer: React.FC = () => {
   const footerLinks = [
@@ -41,6 +42,10 @@ const Footer: React.FC = () => {
               </a>
             ))}
           </div>
+
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm font-sans text-white/60 hover:text-brand transition-colors">
+            {CONTACT_EMAIL}
+          </a>
 
           <div className="h-px w-24 bg-white/10"></div>
 
