@@ -1,4 +1,5 @@
 import React from 'react';
+import PriceTag from './PriceTag';
 
 const HERO_IMG = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&auto=format&fit=crop';
 
@@ -11,31 +12,33 @@ const Hero: React.FC = () => {
       <div className="container mx-auto px-6 relative z-10 max-w-7xl">
         <div className="flex flex-col items-center text-center">
           <div className="inline-block px-4 py-1.5 mb-8 bg-white border border-brand/10 rounded-full font-sans text-xs font-bold tracking-widest text-accent uppercase shadow-sm">
-            The Efficiency Engine
+            AI Missed-Call &amp; Lead Follow-Up
           </div>
           
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold tracking-tight text-primary leading-[1.1] mb-8 max-w-4xl">
-            Websites, Software & <br />
-            <span className="text-brand">Automation</span> That Grow Your Business.
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold tracking-tight text-primary leading-[1.1] mb-8 max-w-5xl">
+            Never Lose a Job to a <span className="text-brand">Missed Call</span>.
           </h1>
           
-          <p className="text-lg md:text-xl text-slateText mb-12 max-w-2xl leading-relaxed">
-            Vayuk Solutions builds the websites, custom software and AI automation
-            that win you customers and take the busywork off your plate.
+          <p className="text-lg md:text-xl text-slateText mb-8 max-w-2xl leading-relaxed">
+            When you can’t pick up, our AI assistant texts the caller back within seconds,
+            answers their questions and helps them book, so the work comes to you instead of a competitor.
+            We set it up for you and keep it running.
           </p>
+
+          <PriceTag className="text-lg md:text-xl mb-12" />
           
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <a 
-              href="#ai-optimizer" 
+              href="#contact" 
               className="w-full sm:w-auto px-10 py-5 bg-brand text-white font-bold button-pill shadow-lg shadow-brand/20 hover:scale-105 hover:brightness-105 active:scale-95 text-center transition-all uppercase tracking-widest text-xs"
             >
-              Start My Free Audit
+              Book a Free Call
             </a>
             <a 
-              href="#services" 
+              href="#automation-spotlight" 
               className="w-full sm:w-auto px-10 py-5 bg-white text-accent font-bold button-pill border border-accent/5 hover:bg-white/50 shadow-sm text-center transition-all uppercase tracking-widest text-xs"
             >
-              Explore Solutions
+              See How It Works
             </a>
           </div>
           

@@ -12,6 +12,10 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfService from './components/TermsOfService';
+import MissedCallOffer from './components/MissedCallOffer';
+import IndustryGrid from './components/IndustryGrid';
+import IndustryPage from './components/IndustryPage';
+import { findIndustry } from './industries';
 
 type View = 'home' | 'privacy' | 'terms';
 
@@ -22,7 +26,9 @@ const viewFromHash = (): View => {
   return hash === '#/privacy' ? 'privacy' : hash === '#/terms' ? 'terms' : 'home';
 };
 
-const App: React.FC = () => {
+// path: the page's URL path. Passed in by the build-time prerender; in the browser it is read from the URL.
+const App: React.FC<{ path?: string }> = ({ path }) => {
+  const industry = findIndustry(path ?? (typeof window === 'undefined' ? '/' : window.location.pathname));
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [view, setView] = useState<View>(viewFromHash);
   const firstRender = useRef(true);
@@ -50,14 +56,16 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col font-sans relative">
-      <Navbar currentView={view} />
+      <Navbar currentView={industry ? 'industry' : view} />
       <main>
-        {view === 'privacy' ? <PrivacyPolicy /> : view === 'terms' ? <TermsOfService /> : (
+        {industry ? <IndustryPage industry={industry} /> : view === 'privacy' ? <PrivacyPolicy /> : view === 'terms' ? <TermsOfService /> : (
           <>
             <Hero />
-            <About />
-            <Services />
             <AutomationSpotlight />
+            <IndustryGrid />
+            <MissedCallOffer />
+            <Services />
+            <About />
             <AIEdge />
             <ROICalculator />
             <PainPointAnalyzer />

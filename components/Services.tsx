@@ -1,6 +1,9 @@
 import React from 'react';
 import ScrollReveal from './ScrollReveal';
 
+// The main offer. Listed first in the contact form's "What do you need?" field.
+export const MISSED_CALL_SERVICE = 'AI Missed-Call & Lead Follow-Up';
+
 // Also feeds the "What do you need?" field on the contact form.
 export const serviceData = [
   {
@@ -50,9 +53,9 @@ const Services: React.FC = () => {
     <section id="services" className="section-padding bg-white">
       <div className="container mx-auto px-6 max-w-4xl">
         <ScrollReveal className="text-center mb-24">
-          <span className="text-accent font-sans text-[10px] tracking-[0.4em] uppercase font-bold mb-4 block">What We Offer</span>
+          <span className="text-accent font-sans text-[10px] tracking-[0.4em] uppercase font-bold mb-4 block">More We Build</span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold tracking-tight text-primary mb-6 leading-none">Practical Solutions.</h2>
-          <p className="text-slateText text-lg font-normal max-w-xl mx-auto leading-relaxed">No jargon. Just tools that help your business grow faster and run smoother.</p>
+          <p className="text-slateText text-lg font-normal max-w-xl mx-auto leading-relaxed">Beyond missed calls, we build websites, software and automation. No jargon, just tools that help your business grow and run smoother.</p>
         </ScrollReveal>
 
         <div className="space-y-12">

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ScrollReveal from './ScrollReveal';
-import { serviceData } from './Services';
+import { serviceData, MISSED_CALL_SERVICE } from './Services';
 import { CONTACT_EMAIL } from '../constants';
 
 const stateData: Record<string, { code: string; name: string }[]> = {
@@ -40,7 +40,7 @@ const stateData: Record<string, { code: string; name: string }[]> = {
   ]
 };
 
-const Contact: React.FC = () => {
+const Contact: React.FC<{ defaultService?: string }> = ({ defaultService = '' }) => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isPreFilled, setIsPreFilled] = useState(false);
@@ -54,7 +54,7 @@ const Contact: React.FC = () => {
     city: '',
     country_code: '',
     state_code: '',
-    service: '',
+    service: defaultService,
     description: '',
     hp_field: '' // honeypot: hidden from people, bots fill it in
   };
@@ -282,6 +282,7 @@ const Contact: React.FC = () => {
                       onChange={e => setFormData({...formData, service: e.target.value})}
                     >
                       <option value="">Select...</option>
+                      <option value={MISSED_CALL_SERVICE}>{MISSED_CALL_SERVICE}</option>
                       {serviceData.map((s) => (
                         <option key={s.title} value={s.title}>{s.title}</option>
                       ))}

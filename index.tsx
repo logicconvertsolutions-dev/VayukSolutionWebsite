@@ -20,7 +20,8 @@ const app = (
 );
 
 // index.html already contains the prerendered home page (see prerender.js), so React attaches
-// to it instead of rebuilding it. The legal pages are not prerendered, so those render fresh.
+// to it instead of rebuilding it. The legal pages (#/privacy, #/terms on the home page) are not
+// prerendered, so those render fresh. Industry pages are prerendered at their own paths.
 const isLegalPage = window.location.hash === '#/privacy' || window.location.hash === '#/terms';
 if (rootElement.hasChildNodes() && !isLegalPage) {
   ReactDOM.hydrateRoot(rootElement, app);

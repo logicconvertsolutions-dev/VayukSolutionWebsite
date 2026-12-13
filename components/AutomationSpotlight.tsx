@@ -1,5 +1,13 @@
 import React from 'react';
 import ScrollReveal from './ScrollReveal';
+import ChatDemo from './ChatDemo';
+import { industries } from '../industries';
+
+const steps = [
+  { title: 'A call goes unanswered', text: 'You’re on a job, with a customer or closed for the day.' },
+  { title: 'The caller gets a text within seconds', text: 'The AI assistant replies in your business’s name and asks what they need.' },
+  { title: 'They book, or you get the details', text: 'It offers a time or your booking link and sends you a summary to follow up.' },
+];
 
 const AutomationSpotlight: React.FC = () => {
   return (
@@ -7,58 +15,30 @@ const AutomationSpotlight: React.FC = () => {
       <div className="container mx-auto px-6 max-w-6xl relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <ScrollReveal>
-            <span className="text-brand font-sans text-[10px] tracking-[0.4em] uppercase font-bold mb-4 block">Example</span>
+            <span className="text-brand font-sans text-[10px] tracking-[0.4em] uppercase font-bold mb-4 block">How It Works</span>
             <h2 className="text-4xl md:text-6xl font-heading font-bold tracking-tight text-primary mb-8 leading-[1.1]">Never Miss a <br /> Quote Again.</h2>
-            <p className="text-slateText text-lg mb-8 leading-relaxed">
-              Here's what an AI assistant can do for a trades business: when you're out on a job and miss a call, it texts the customer back, offers a quick quote, and keeps the lead warm.
-            </p>
-            <p className="text-primary font-bold text-xl font-heading uppercase tracking-widest italic opacity-80 mb-12">
-              Simple. Fast. Efficient.
+            <p className="text-slateText text-lg mb-10 leading-relaxed">
+              Most callers won’t leave a voicemail. They call the next business on the list.
+              Our assistant answers them by text so you keep the job.
             </p>
             
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="w-6 h-6 rounded-full bg-brand/10 flex items-center justify-center text-brand flex-shrink-0 mt-1">
-                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-                </div>
-                <p className="text-slateText">Auto-reply missed calls in under 5 seconds.</p>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="w-6 h-6 rounded-full bg-brand/10 flex items-center justify-center text-brand flex-shrink-0 mt-1">
-                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-                </div>
-                <p className="text-slateText">Let customers book directly from their phone.</p>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="w-6 h-6 rounded-full bg-brand/10 flex items-center justify-center text-brand flex-shrink-0 mt-1">
-                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-                </div>
-                <p className="text-slateText">Sync everything to your calendar automatically.</p>
-              </div>
-            </div>
+            <ol className="space-y-6">
+              {steps.map((step, i) => (
+                <li key={i} className="flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center font-heading font-bold flex-shrink-0">
+                    {i + 1}
+                  </div>
+                  <div>
+                    <p className="font-heading font-bold text-primary">{step.title}</p>
+                    <p className="text-slateText text-sm leading-relaxed">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </ScrollReveal>
 
-          <ScrollReveal delay={150} className="relative group">
-            <div className="bg-white p-8 rounded-[3rem] shadow-sm border border-brand/5 relative z-10">
-              <div className="bg-background rounded-[2rem] p-6 space-y-5 font-sans border border-primary/5">
-                <div className="flex justify-start">
-                  <div className="bg-white text-slateText px-4 py-2.5 rounded-2xl rounded-tl-none text-sm border border-primary/5 shadow-sm">
-                    "Hey, are you free for a HVAC repair tomorrow?"
-                  </div>
-                </div>
-                <div className="flex justify-end">
-                  <div className="bg-brand text-white px-4 py-2.5 rounded-2xl rounded-tr-none text-sm shadow-md animate-pulse">
-                    "Hi! We're on a site visit right now. Want to grab a time online? Here's our booking link."
-                  </div>
-                </div>
-                <div className="flex justify-start pt-2">
-                  <div className="bg-white text-slateText px-4 py-2.5 rounded-2xl rounded-tl-none text-sm border border-primary/5 shadow-sm">
-                    "Awesome, just booked 9 AM. See you then!"
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="absolute -inset-4 bg-brand/5 rounded-[4rem] blur-2xl group-hover:bg-brand/10 transition-colors"></div>
+          <ScrollReveal delay={150}>
+            <ChatDemo lines={industries[0].chat} />
           </ScrollReveal>
         </div>
       </div>
